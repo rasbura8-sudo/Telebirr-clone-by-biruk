@@ -7,8 +7,10 @@ workflows:
         script: |
           rm -rf android
           flutter create . --platforms=android
-      - name: Upgrade packages
-        script: flutter pub upgrade --major-versions
+      - name: Fix code compatibility
+        script: |
+          flutter pub add font_awesome_flutter:^10.7.0 carousel_slider:^5.0.0 dots_indicator:^3.0.0
+          sed -i '' 's/position: _currentIndex,/position: _currentIndex.toDouble(),/g' lib/screens/home_screen.dart
       - name: Build APK
         script: flutter build apk --release --no-tree-shake-icons
     artifacts:
