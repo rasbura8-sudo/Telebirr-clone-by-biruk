@@ -2,9 +2,11 @@ workflows:
   android-workflow:
     name: Android Build
     max_build_duration: 60
-    environment:
-      flutter: 3.13.9
     scripts:
+      - name: Refresh Android files
+        script: |
+          rm -rf android
+          flutter create . --platforms=android
       - name: Get Flutter packages
         script: flutter pub get
       - name: Build APK
